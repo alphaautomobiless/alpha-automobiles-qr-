@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay ALPHA AUTOMOBILES (UPI / GPay)</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#0f172a; color:#0f172a; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:16px; }
+    .card { background:#fff; width:100%; max-width:390px; border-radius:18px; padding:22px; text-align:center; box-shadow:0 16px 40px rgba(0,0,0,.35); }
+    .brand { font-size:20px; font-weight:800; margin:0; }
+    .sub { font-size:13px; color:#475569; margin:4px 0 14px; }
+    .amt { font-size:32px; font-weight:900; color:#059669; margin:8px 0; }
+    #qr { display:inline-block; padding:12px; border:2px solid #e2e8f0; border-radius:12px; margin:10px 0; }
+    .btn { display:block; width:100%; padding:14px; border-radius:12px; font-weight:800; font-size:15px; text-decoration:none; margin-top:10px; box-sizing:border-box; }
+    .pay { background:#059669; color:#fff; }
+    .wa { background:#25D366; color:#fff; }
+    .info { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; font-size:13px; margin-top:12px; color:#334155; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 class="brand">ALPHA AUTOMOBILES</h1>
+    <div class="sub">Mangadu • Easy UPI / GPay Payment</div>
+    <div id="bill-note" style="font-size:13px;font-weight:700;color:#1e293b;"></div>
+    <div id="amt" class="amt"></div>
+    <div id="qr"></div>
+    <a id="pay-btn" class="btn pay" href="#">💳 Pay Now (GPay / PhonePe / Paytm)</a>
+    <a id="wa-btn" class="btn wa" href="#">📸 Send Payment Screenshot on WhatsApp</a>
+    <div class="info">
+      <div><strong>GPay / PhonePe No:</strong> <span id="gpay-txt">9500520633</span></div>
+      <div id="upi-txt" style="margin-top:4px;"></div>
+      <div style="margin-top:6px;color:#065f46;font-weight:700;">Please share the payment screenshot on WhatsApp after paying.</div>
+    </div>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const pa = q.get('pa') || '';
+    const am = q.get('am') || '';
+    const tn = q.get('tn') || 'ALPHA AUTOMOBILES Service Bill';
+    const gpay = (q.get('gpay') || '9500520633').replace(/\D/g, '').slice(-10);
+
+    document.getElementById('bill-note').textContent = tn;
+    document.getElementById('amt').textContent = am ? ('₹' + am) : 'Enter Bill Amount';
+    document.getElementById('gpay-txt').textContent = '+91 ' + gpay;
+    if (pa) document.getElementById('upi-txt').innerHTML = '<strong>UPI ID:</strong> ' + pa;
+
+    let upiLink = `upi://pay?pa=${encodeURIComponent(pa)}&pn=ALPHA%20AUTOMOBILES&cu=INR&tn=${encodeURIComponent(tn)}`;
+    if (am) upiLink += `&am=${encodeURIComponent(am)}`;
+
+    document.getElementById('pay-btn').href = upiLink;
+    new QRCode(document.getElementById('qr'), { text: upiLink, width: 190, height: 190 });
+
+    const waText = `Vanakkam ALPHA AUTOMOBILES! I have completed the payment${am ? ' of ₹' + am : ''} for ${tn}. Sharing the screenshot here.`;
+    document.getElementById('wa-btn').href = `https://wa.me/91${gpay}?text=${encodeURIComponent(waText)}`;
+  </script>
+</body>
+</html>
