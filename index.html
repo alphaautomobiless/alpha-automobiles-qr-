@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>ALPHA AUTOMOBILES — Book Auto Service Slot</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --amber: #f59e0b;
+      --green: #059669;
+      --red: #dc2626;
+      --bg: #f1f5f9;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      min-height: 100dvh;
+      padding-bottom: 32px;
+    }
+    .wrap { max-width: 460px; margin: 0 auto; }
+    .hero {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 16px 18px;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .brand { display: flex; gap: 10px; align-items: center; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--amber); display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 17px; font-weight: 900; letter-spacing: 0.4px; }
+    .brand p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .lang-btn {
+      background: rgba(245, 158, 11, 0.2); color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 999px;
+      padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+    .hours-bar {
+      margin-top: 12px; background: rgba(255, 255, 255, 0.08);
+      padding: 8px 10px; border-radius: 10px; font-size: 11.5px; color: #e2e8f0;
+      display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .card {
+      background: #fff; border-radius: 16px; padding: 16px;
+      margin: 14px 12px 0; border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .fg { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 14.5px; font-family: inherit; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+    .dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .dept-btn {
+      border: 1.5px solid var(--border); background: #f8fafc; border-radius: 10px;
+      padding: 9px 6px; text-align: center; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .dept-btn.active { border-color: var(--navy); background: #fef3c7; color: #0f172a; }
+    .slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 6px; }
+    .slot-btn {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 10px;
+      padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .slot-btn.selected { background: var(--navy); color: #fbbf24; border-color: var(--navy); }
+    .slot-btn.full, .slot-btn:disabled {
+      background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0;
+      text-decoration: line-through; cursor: not-allowed;
+    }
+    .alert {
+      padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      margin-bottom: 10px; display: none;
+    }
+    .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; display: block; }
+    .alert-ok { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; display: block; }
+    .submit-btn {
+      width: 100%; border: none; border-radius: 12px; padding: 14px;
+      background: var(--green); color: #fff; font-size: 15px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+    }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+    .foot { text-align: center; font-size: 11px; color: #64748b; margin-top: 14px; padding: 0 16px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- SHOP HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="logo">🛺</div>
+          <div>
+            <h1>ALPHA AUTOMOBILES</h1>
+            <p data-t="sub">3-Wheeler Repair • Paint • Tinker — Mangadu</p>
+          </div>
+        </div>
+        <button id="lang-btn" class="lang-btn" type="button" onclick="toggleLang()">தமிழ்</button>
+      </div>
+      <div class="hours-bar">
+        <span data-t="hours">🕒 Mon–Sat: 8:30 AM – 8:00 PM</span>
+        <span style="color:#fca5a5;font-weight:800;" data-t="sun_closed">🚫 Sunday Closed</span>
+      </div>
+    </header>
+
+    <!-- BOOKING FORM CARD -->
+    <main id="form-card" class="card">
+      <div id="msg-box" class="alert"></div>
+
+      <form id="booking-form" onsubmit="submitBooking(event)">
+        <div class="fg">
+          <label data-t="lbl_name">Driver / Owner Name *</label>
+          <input id="f-name" required placeholder="e.g. Ramesh" />
+        </div>
+
+        <div class="fg">
+          <label data-t="lbl_phone">WhatsApp Mobile Number *</label>
+<input id="f-phone" type="tel" inputmode="numeric" maxlength="16" required placeholder="10-digit mobile number" />
+
+        </div>
+
+        <div class="fg">
+          <label data-t="lbl_auto">Auto Registration Number *</label>
+          <input id="f-auto" required style="text-transform:uppercase;font-weight:800;" placeholder="e.g. TN 09 AB 1234" />
+        </div>
+
+        <div class="fg">
+          <label data-t="lbl_dept">Select Service Department *</label>
+          <div class="dept-grid">
+            <button type="button" class="dept-btn active" data-dept="regular" onclick="pickDept('regular')">
+              🔧<br><span data-t="dept_reg">Regular Repair</span>
+            </button>
+            <button type="button" class="dept-btn" data-dept="paint" onclick="pickDept('paint')">
+              🎨<br><span data-t="dept_paint">Paint Dept</span>
+            </button>
+            <button type="button" class="dept-btn" data-dept="tinker" onclick="pickDept('tinker')">
+              🛠️<br><span data-t="dept_tink">Tinker Dept</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label data-t="lbl_date">Appointment Date (Up to 2 Weeks Ahead) *</label>
+          <input id="f-date" type="date" required onchange="onDateChange()" />
+          <small id="sun-warn" style="color:#dc2626;font-weight:700;display:none;margin-top:4px;"></small>
+        </div>
+
+        <div class="fg">
+          <label data-t="lbl_slot">Choose Time Slot (Last Cutoff 5:30 PM) *</label>
+          <div id="slot-grid" class="slot-grid"></div>
+        </div>
+
+        <div class="fg">
+          <label data-t="lbl_note">Work Details / Extra Problem (Optional)</label>
+          <textarea id="f-note" rows="2" placeholder="e.g. General oil change, extra filter, brake sound..."></textarea>
+        </div>
+
+        <button id="submit-btn" type="submit" class="submit-btn">
+          📲 <span data-t="btn_book">Book Slot &amp; Send on WhatsApp</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- SUCCESS CONFIRMATION CARD -->
+    <section id="done-card" class="card hidden" style="text-align:center;">
+      <div style="font-size:44px;margin-bottom:6px;">✅</div>
+      <h2 style="margin-bottom:6px;" data-t="done_title">Booking Request Ready!</h2>
+      <p id="done-summary" style="font-size:13.5px;color:#334155;margin-bottom:14px;line-height:1.5;"></p>
+<a id="wa-direct-btn" href="#" target="_blank" rel="noopener" class="submit-btn" style="text-decoration:none;margin-bottom:10px;">
+
+        💬 <span data-t="btn_wa_open">Open WhatsApp to Confirm</span>
+      </a>
+      <button type="button" onclick="resetForm()" style="background:none;border:none;color:#475569;font-weight:700;padding:8px;cursor:pointer;" data-t="btn_another">
+        Book Another Auto
+      </button>
+    </section>
+
+    <footer class="foot">
+      📍 A.R.Nagar St, Padmavathi Nagar, Kamatchiamman Nagar, Mangadu, Tamil Nadu 600122<br>
+      📞 +91 95005 20633
+    </footer>
+  </div>
+
+  <script>
+/* ========================================================================
+       CONFIGURATION — Paste your Block 10 Google Apps Script URL below once live
+       ======================================================================== */
+    const CONFIG = {
+    
+
+    const SLOTS_REGULAR = [
+      '08:30 AM - 09:30 AM',
+      '09:30 AM - 10:30 AM',
+      '10:30 AM - 11:30 AM',
+      '11:30 AM - 12:30 PM',
+      '12:30 PM - 01:30 PM',
+      '02:00 PM - 03:00 PM',
+      '03:00 PM - 04:00 PM',
+      '04:00 PM - 05:00 PM',
+      '05:00 PM - 05:30 PM'
+    ];
+
+    const SLOTS_DROPOFF = [
+      '09:00 AM - 11:00 AM (Morning Drop-Off)',
+      '11:00 AM - 01:00 PM (Mid-Day Inspection)',
+      '02:00 PM - 04:00 PM (Afternoon Drop-Off)'
+    ];
+
+    const DICT = {
+      en: {
+        sub: '3-Wheeler Repair • Paint • Tinker — Mangadu',
+        hours: '🕒 Mon–Sat: 8:30 AM – 8:00 PM',
+        sun_closed: '🚫 Sunday Closed',
+        lbl_name: 'Driver / Owner Name *',
+        lbl_phone: 'WhatsApp Mobile Number *',
+        lbl_auto: 'Auto Registration Number *',
+        lbl_dept: 'Select Service Department *',
+        dept_reg: 'Regular Repair',
+        dept_paint: 'Paint Dept',
+        dept_tink: 'Tinker Dept',
+        lbl_date: 'Appointment Date (Up to 2 Weeks Ahead) *',
+        lbl_slot: 'Choose Time Slot (Last Cutoff 5:30 PM) *',
+        lbl_note: 'Work Details / Extra Problem (Optional)',
+        btn_book: 'Book Slot & Send on WhatsApp',
+        done_title: 'Booking Request Ready!',
+        btn_wa_open: 'Send Message on WhatsApp Now',
+        btn_another: 'Book Another Auto',
+        err_sun: 'Shop is permanently CLOSED on Sundays. Please pick Mon–Sat.',
+        err_dup: 'This Auto Number already has an active upcoming booking. Please contact +91 95005 20633 to reschedule.',
+        err_slot: 'Please select an available time slot.',
+        err_phone: 'Please enter a valid 10-digit mobile number.'
+      },
+      ta: {
+        sub: 'ஆட்டோ பழுது • பெயிண்ட் • டிங்கர் — மாங்காடு',
+        hours: '🕒 திங்கள்–சனி: காலை 8:30 – இரவு 8:00',
+        sun_closed: '🚫 ஞாயிறு விடுமுறை',
+        lbl_name: 'டிரைவர் / உரிமையாளர் பெயர் *',
+        lbl_phone: 'வாட்ஸ்அப் மொபைல் எண் *',
+        lbl_auto: 'ஆட்டோ பதிவு எண் *',
+        lbl_dept: 'வேலை பிரிவைத் தேர்ந்தெடுக்கவும் *',
+        dept_reg: 'பொது பழுது',
+        dept_paint: 'பெயிண்ட் பிரிவு',
+        dept_tink: 'டிங்கர் பிரிவு',
+        lbl_date: 'தேதி (அடுத்த 2 வாரம் வரை) *',
+        lbl_slot: 'நேரத்தைத் தேர்ந்தெடுக்கவும் (கடைசி 5:30 PM) *',
+        lbl_note: 'வேலை விவரம் / கூடுதல் பிரச்சனை (விருப்பம்)',
+        btn_book: 'நேரம் பதிவு செய்து வாட்ஸ்அப் அனுப்பு',
+        done_title: 'முன்பதிவு தயார்!',
+        btn_wa_open: 'இப்போதே வாட்ஸ்அப்பில் அனுப்பு',
+        btn_another: 'மற்றொரு ஆட்டோ பதிவு செய்க',
+        err_sun: 'ஞாயிற்றுக்கிழமை கடை நிரந்தர விடுமுறை. திங்கள்–சனி தேதியைத் தேர்ந்தெடுக்கவும்.',
+        err_dup: 'இந்த ஆட்டோ எண்ணில் ஏற்கனவே முன்பதிவு உள்ளது. மாற்ற +91 95005 20633 அழைக்கவும்.',
+        err_slot: 'தயவுசெய்து காலியாக உள்ள நேரத்தைத் தேர்ந்தெடுக்கவும்.',
+        err_phone: 'சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.'
+      }
+    };
+
+    let lang = 'en';
+    let selectedDept = 'regular';
+    let selectedSlot = '';
+    let slotCounts = {};
+
+    function t(key) { return (DICT[lang] && DICT[lang][key]) || DICT.en[key] || key; }
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'ta' : 'en';
+      document.getElementById('lang-btn').textContent = lang === 'en' ? 'தமிழ்' : 'English';
+      document.querySelectorAll('[data-t]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-t'));
+      });
+      renderSlots();
+    }
+
+    function normalizeAuto(raw) {
+      return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function formatAuto(raw) {
+      const c = normalizeAuto(raw);
+      const m = c.match(/^([A-Z]{2})(\d{2})([A-Z]{1,3})(\d{1,4})$/);
+      return m ? `${m[1]} ${m[2]} ${m[3]} ${m[4]}` : c;
+    }
+
+    function isoDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function initDates() {
+      const today = new Date();
+      const maxD = new Date();
+      maxD.setDate(today.getDate() + 14); // Allow booking up to 2 weeks ahead
+
+      const input = document.getElementById('f-date');
+      input.min = isoDate(today);
+      input.max = isoDate(maxD);
+
+      // Default to Monday if opened on Sunday
+      const def = new Date(today);
+      if (def.getDay() === 0) def.setDate(def.getDate() + 1);
+      input.value = isoDate(def);
+      onDateChange();
+    }
+
+    function pickDept(dept) {
+      selectedDept = dept;
+      selectedSlot = '';
+      document.querySelectorAll('.dept-btn').forEach(b => b.classList.toggle('active', b.dataset.dept === dept));
+      renderSlots();
+    }
+
+    async function onDateChange() {
+      const dateStr = document.getElementById('f-date').value;
+      const warn = document.getElementById('sun-warn');
+      selectedSlot = '';
+      slotCounts = {};
+
+      if (!dateStr) return;
+      const dow = new Date(dateStr + 'T00:00:00').getDay();
+      if (dow === 0) {
+        warn.textContent = t('err_sun');
+        warn.style.display = 'block';
+        document.getElementById('slot-grid').innerHTML = '';
+        return;
+      }
+      warn.style.display = 'none';
+
+      // Fetch live slot counts from Google Apps Script if configured
+      if (CONFIG.GAS_WEBHOOK_URL) {
+        try {
+          const res = await fetch(CONFIG.GAS_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'getSlotAvailability', payload: { date: dateStr } })
+          });
+          const data = await res.json();
+          if (data && data.ok && data.counts) slotCounts = data.counts;
+        } catch (e) { /* continue smoothly if offline */ }
+      }
+      renderSlots();
+    }
+
+    function isSlotPast(dateStr, slotLabel) {
+      if (dateStr !== isoDate(new Date())) return false;
+      const m = slotLabel.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (!m) return false;
+      let h = Number(m[1]);
+      const min = Number(m[2]);
+      if (m[3].toUpperCase() === 'PM' && h !== 12) h += 12;
+      if (m[3].toUpperCase() === 'AM' && h === 12) h = 0;
+      const now = new Date();
+      return (h * 60 + min) <= (now.getHours() * 60 + now.getMinutes() + 10);
+    }
+
+    function renderSlots() {
+      const dateStr = document.getElementById('f-date').value;
+      const grid = document.getElementById('slot-grid');
+      if (!dateStr || new Date(dateStr + 'T00:00:00').getDay() === 0) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      const list = selectedDept === 'regular' ? SLOTS_REGULAR : SLOTS_DROPOFF;
+      grid.style.gridTemplateColumns = selectedDept === 'regular' ? '1fr 1fr' : '1fr';
+
+      grid.innerHTML = list.map(slot => {
+        const used = Number(slotCounts[slot] || 0);
+        const isFull = selectedDept === 'regular' && used >= CONFIG.HOURLY_CAP;
+        const isPast = isSlotPast(dateStr, slot);
+        const disabled = isFull || isPast;
+        const sel = selectedSlot === slot ? 'selected' : '';
+        const tag = isFull ? ' (FULL)' : isPast ? ' (Passed)' : '';
+        return `<button type="button" class="slot-btn ${sel} ${isFull ? 'full' : ''}"
+          ${disabled ? 'disabled' : ''} onclick="selectSlot('${slot.replace(/'/g, "\\'")}')">
+          ${slot}${tag}
+        </button>`;
+      }).join('');
+    }
+
+    function selectSlot(slot) {
+      selectedSlot = slot;
+      renderSlots();
+    }
+
+    function showError(msg) {
+      const box = document.getElementById('msg-box');
+      box.className = 'alert alert-err';
+      box.textContent = msg;
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearMsg() {
+      const box = document.getElementById('msg-box');
+      box.className = 'alert';
+      box.textContent = '';
+    }
+
+    /* Local anti-duplicate guard (backup when GAS_WEBHOOK_URL is not yet pasted) */
+    function checkLocalDuplicate(autoKey) {
+      const saved = JSON.parse(localStorage.getItem('alpha_qr_active') || '{}');
+      const rec = saved[autoKey];
+      if (!rec) return null;
+      return rec.date >= isoDate(new Date()) ? rec : null;
+    }
+
+    function saveLocalBooking(autoKey, date, slot) {
+      const saved = JSON.parse(localStorage.getItem('alpha_qr_active') || '{}');
+      saved[autoKey] = { date, slot };
+      localStorage.setItem('alpha_qr_active', JSON.stringify(saved));
+    }
+
+    async function submitBooking(ev) {
+      ev.preventDefault();
+      clearMsg();
+
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.replace(/\D/g, '').slice(-10);
+      const autoKey = normalizeAuto(document.getElementById('f-auto').value);
+      const autoDisplay = formatAuto(autoKey);
+      const dateStr = document.getElementById('f-date').value;
+      const note = document.getElementById('f-note').value.trim();
+
+      if (phone.length !== 10) return showError(t('err_phone'));
+      if (!autoKey || autoKey.length < 6) return showError('Enter valid Auto Registration Number (e.g. TN 09 AB 1234).');
+      if (new Date(dateStr + 'T00:00:00').getDay() === 0) return showError(t('err_sun'));
+      if (!selectedSlot) return showError(t('err_slot'));
+
+      const deptName = selectedDept === 'paint'
+        ? 'Paint Department'
+        : selectedDept === 'tinker'
+          ? 'Tinker Department'
+          : 'Regular Repair (General Oil Change & Checkup)';
+
+      const bookingPayload = {
+        id: 'qr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        autoKey,
+        autoDisplay,
+        customerName: name,
+        phone,
+        date: dateStr,
+        slot: selectedSlot,
+        dept: selectedDept,
+        workNote: note || deptName,
+        status: 'booked',
+        source: 'qr_web',
+        createdAt: new Date().toISOString()
+      };
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+
+      try {
+        if (CONFIG.GAS_WEBHOOK_URL) {
+          const res = await fetch(CONFIG.GAS_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'createBooking', payload: bookingPayload })
+          });
+          const data = await res.json();
+          if (!data.ok) {
+            btn.disabled = false;
+            return showError(data.error || t('err_dup'));
+          }
+        } else {
+          // Offline / Pre-deployment anti-overbook check by same Auto Number
+          const dup = checkLocalDuplicate(autoKey);
+          if (dup) {
+            btn.disabled = false;
+            return showError(`${t('err_dup')} (${dup.date} • ${dup.slot})`);
+          }
+          saveLocalBooking(autoKey, dateStr, selectedSlot);
+        }
+
+        const niceDate = new Date(dateStr + 'T00:00:00').toLocaleDateString('en-IN', {
+          weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+        });
+
+        const waMsg = [
+          `🔧 *NEW AUTO SERVICE BOOKING — ${CONFIG.SHOP_NAME}*`,
+          `——————————————`,
+          `👤 *Name:* ${name}`,
+          `📞 *Mobile:* ${phone}`,
+          `🛺 *Auto No:* ${autoDisplay}`,
+          `📅 *Date:* ${niceDate}`,
+          `🕒 *Time Slot:* ${selectedSlot}`,
+          `🛠️ *Service:* ${deptName}`,
+          note ? `📝 *Note:* ${note}` : '',
+          `——————————————`,
+          `Please reply "OK" to confirm this slot.`
+        ].filter(Boolean).join('\n');
+
+        const waUrl = `https://wa.me/${CONFIG.OWNER_PHONE}?text=${encodeURIComponent(waMsg)}`;
+        document.getElementById('wa-direct-btn').href = waUrl;
+        document.getElementById('done-summary').innerHTML =
+          `<strong>${autoDisplay}</strong> (${name})<br>📅 ${niceDate}<br>🕒 ${selectedSlot}<br>🛠️ ${deptName}`;
+        document.getElementById('form-card').classList.add('hidden');
+        document.getElementById('done-card').classList.remove('hidden');
+
+        // Auto-open WhatsApp chat addressed directly to 9500520633
+
+      } catch (err) {
+        showError('Network error while checking slots. Please try again.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('done-card').classList.add('hidden');
+      document.getElementById('form-card').classList.remove('hidden');
+      initDates();
+    }
+
+    window.addEventListener('DOMContentLoaded', initDates);
+  </script>
+</body>
+</html>
