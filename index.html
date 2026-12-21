@@ -78,6 +78,10 @@
       background: #f1f5f9; color: #94a3b8; border-color: #e2e8f0;
       text-decoration: line-through; cursor: not-allowed;
     }
+    .slot-loading {
+      grid-column: 1 / -1; text-align: center; padding: 12px;
+      font-size: 12.5px; color: #64748b; font-weight: 700;
+    }
     .alert {
       padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
       margin-bottom: 10px; display: none;
@@ -127,8 +131,7 @@
 
         <div class="fg">
           <label data-t="lbl_phone">WhatsApp Mobile Number *</label>
-<input id="f-phone" type="tel" inputmode="numeric" maxlength="16" required placeholder="10-digit mobile number" />
-
+          <input id="f-phone" type="tel" inputmode="numeric" maxlength="16" required placeholder="10-digit mobile number" />
         </div>
 
         <div class="fg">
@@ -176,11 +179,10 @@
     <!-- SUCCESS CONFIRMATION CARD -->
     <section id="done-card" class="card hidden" style="text-align:center;">
       <div style="font-size:44px;margin-bottom:6px;">✅</div>
-      <h2 style="margin-bottom:6px;" data-t="done_title">Booking Request Ready!</h2>
+      <h2 style="margin-bottom:6px;" data-t="done_title">Booking Confirmed!</h2>
       <p id="done-summary" style="font-size:13.5px;color:#334155;margin-bottom:14px;line-height:1.5;"></p>
-<a id="wa-direct-btn" href="#" target="_blank" rel="noopener" class="submit-btn" style="text-decoration:none;margin-bottom:10px;">
-
-        💬 <span data-t="btn_wa_open">Open WhatsApp to Confirm</span>
+      <a id="wa-direct-btn" href="#" target="_blank" rel="noopener" class="submit-btn" style="text-decoration:none;margin-bottom:10px;">
+        💬 <span data-t="btn_wa_open">Send Message on WhatsApp Now</span>
       </a>
       <button type="button" onclick="resetForm()" style="background:none;border:none;color:#475569;font-weight:700;padding:8px;cursor:pointer;" data-t="btn_another">
         Book Another Auto
@@ -194,17 +196,15 @@
   </div>
 
   <script>
-/* ========================================================================
-       CONFIGURATION — Paste your Block 10 Google Apps Script URL below once live
+    /* ========================================================================
+       CONFIGURATION — Linked to ALPHA AUTOMOBILES Backend v4.0
        ======================================================================== */
-        const CONFIG = {
+    const CONFIG = {
       SHOP_NAME: 'ALPHA AUTOMOBILES',
       OWNER_PHONE: '919500520633',
       HOURLY_CAP: 2,
-      GAS_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbyeZNKNNBu9FB8KmWyVvKyR0SMDKYM-iK5XUUwzrJ1Q8AJU24nPstYMmV1KFYoVvcCZMA/exec'
+      GAS_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbxIYCb8IPnPAstaFxTcDD6i2DO50DjF1r2DtyHZXAQTkj20VRmjaCLhWOb13Bw1ELh4pg/exec'
     };
-
-    
 
     const SLOTS_REGULAR = [
       '08:30 AM - 09:30 AM',
@@ -240,13 +240,15 @@
         lbl_slot: 'Choose Time Slot (Last Cutoff 5:30 PM) *',
         lbl_note: 'Work Details / Extra Problem (Optional)',
         btn_book: 'Book Slot & Send on WhatsApp',
-        done_title: 'Booking Request Ready!',
+        done_title: 'Booking Confirmed!',
         btn_wa_open: 'Send Message on WhatsApp Now',
         btn_another: 'Book Another Auto',
+        loading_slots: '⏳ Checking live slot availability...',
         err_sun: 'Shop is permanently CLOSED on Sundays. Please pick Mon–Sat.',
         err_dup: 'This Auto Number already has an active upcoming booking. Please contact +91 95005 20633 to reschedule.',
         err_slot: 'Please select an available time slot.',
-        err_phone: 'Please enter a valid 10-digit mobile number.'
+        err_phone: 'Please enter a valid 10-digit mobile number.',
+        err_auto: 'Enter a valid Auto Registration Number (e.g. TN 09 AB 1234).'
       },
       ta: {
         sub: 'ஆட்டோ பழுது • பெயிண்ட் • டிங்கர் — மாங்காடு',
@@ -263,13 +265,15 @@
         lbl_slot: 'நேரத்தைத் தேர்ந்தெடுக்கவும் (கடைசி 5:30 PM) *',
         lbl_note: 'வேலை விவரம் / கூடுதல் பிரச்சனை (விருப்பம்)',
         btn_book: 'நேரம் பதிவு செய்து வாட்ஸ்அப் அனுப்பு',
-        done_title: 'முன்பதிவு தயார்!',
+        done_title: 'முன்பதிவு உறுதி செய்யப்பட்டது!',
         btn_wa_open: 'இப்போதே வாட்ஸ்அப்பில் அனுப்பு',
         btn_another: 'மற்றொரு ஆட்டோ பதிவு செய்க',
+        loading_slots: '⏳ காலியாக உள்ள நேரங்களைப் பார்க்கிறது...',
         err_sun: 'ஞாயிற்றுக்கிழமை கடை நிரந்தர விடுமுறை. திங்கள்–சனி தேதியைத் தேர்ந்தெடுக்கவும்.',
         err_dup: 'இந்த ஆட்டோ எண்ணில் ஏற்கனவே முன்பதிவு உள்ளது. மாற்ற +91 95005 20633 அழைக்கவும்.',
         err_slot: 'தயவுசெய்து காலியாக உள்ள நேரத்தைத் தேர்ந்தெடுக்கவும்.',
-        err_phone: 'சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.'
+        err_phone: 'சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.',
+        err_auto: 'சரியான ஆட்டோ பதிவு எண்ணை உள்ளிடவும் (எ.கா. TN 09 AB 1234).'
       }
     };
 
@@ -279,6 +283,15 @@
     let slotCounts = {};
 
     function t(key) { return (DICT[lang] && DICT[lang][key]) || DICT.en[key] || key; }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function toggleLang() {
       lang = lang === 'en' ? 'ta' : 'en';
@@ -303,16 +316,43 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
+    /* WebView / Mobile QR Browser Safe GAS Call (POST + Automatic GET Fallback) */
+    async function callGAS(action, payload = {}) {
+      const url = (CONFIG.GAS_WEBHOOK_URL || '').trim();
+      if (!url) return { ok: false, skipped: true };
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          mode: 'cors',
+          redirect: 'follow',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, payload })
+        });
+        return JSON.parse(await res.text());
+      } catch (postErr) {
+        const sep = url.includes('?') ? '&' : '?';
+        const getUrl = `${url}${sep}action=${encodeURIComponent(action)}&payload=${encodeURIComponent(JSON.stringify(payload))}`;
+        const res2 = await fetch(getUrl, {
+          method: 'GET',
+          mode: 'cors',
+          redirect: 'follow',
+          credentials: 'omit'
+        });
+        return JSON.parse(await res2.text());
+      }
+    }
+
     function initDates() {
       const today = new Date();
       const maxD = new Date();
-      maxD.setDate(today.getDate() + 14); // Allow booking up to 2 weeks ahead
+      maxD.setDate(today.getDate() + 14);
 
       const input = document.getElementById('f-date');
       input.min = isoDate(today);
       input.max = isoDate(maxD);
 
-      // Default to Monday if opened on Sunday
       const def = new Date(today);
       if (def.getDay() === 0) def.setDate(def.getDate() + 1);
       input.value = isoDate(def);
@@ -322,6 +362,7 @@
     function pickDept(dept) {
       selectedDept = dept;
       selectedSlot = '';
+      clearMsg();
       document.querySelectorAll('.dept-btn').forEach(b => b.classList.toggle('active', b.dataset.dept === dept));
       renderSlots();
     }
@@ -329,30 +370,36 @@
     async function onDateChange() {
       const dateStr = document.getElementById('f-date').value;
       const warn = document.getElementById('sun-warn');
+      const grid = document.getElementById('slot-grid');
       selectedSlot = '';
       slotCounts = {};
+      clearMsg();
 
       if (!dateStr) return;
       const dow = new Date(dateStr + 'T00:00:00').getDay();
       if (dow === 0) {
         warn.textContent = t('err_sun');
         warn.style.display = 'block';
-        document.getElementById('slot-grid').innerHTML = '';
+        grid.innerHTML = '';
         return;
       }
       warn.style.display = 'none';
+      grid.innerHTML = `<div class="slot-loading">${esc(t('loading_slots'))}</div>`;
 
-      // Fetch live slot counts from Google Apps Script if configured
+      // Fetch live bookings from Google Sheet and count active slots for the chosen date
       if (CONFIG.GAS_WEBHOOK_URL) {
         try {
-          const res = await fetch(CONFIG.GAS_WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'getSlotAvailability', payload: { date: dateStr } })
-          });
-          const data = await res.json();
-          if (data && data.ok && data.counts) slotCounts = data.counts;
-        } catch (e) { /* continue smoothly if offline */ }
+          const data = await callGAS('getBookings', {});
+          if (data && data.ok && Array.isArray(data.bookings)) {
+            const counts = {};
+            for (const b of data.bookings) {
+              if (b.date === dateStr && b.status === 'booked') {
+                counts[b.slot] = (counts[b.slot] || 0) + 1;
+              }
+            }
+            slotCounts = counts;
+          }
+        } catch (e) { /* continue smoothly with open slots if offline */ }
       }
       renderSlots();
     }
@@ -389,13 +436,14 @@
         const tag = isFull ? ' (FULL)' : isPast ? ' (Passed)' : '';
         return `<button type="button" class="slot-btn ${sel} ${isFull ? 'full' : ''}"
           ${disabled ? 'disabled' : ''} onclick="selectSlot('${slot.replace(/'/g, "\\'")}')">
-          ${slot}${tag}
+          ${esc(slot)}${tag}
         </button>`;
       }).join('');
     }
 
     function selectSlot(slot) {
       selectedSlot = slot;
+      clearMsg();
       renderSlots();
     }
 
@@ -412,18 +460,21 @@
       box.textContent = '';
     }
 
-    /* Local anti-duplicate guard (backup when GAS_WEBHOOK_URL is not yet pasted) */
     function checkLocalDuplicate(autoKey) {
-      const saved = JSON.parse(localStorage.getItem('alpha_qr_active') || '{}');
-      const rec = saved[autoKey];
-      if (!rec) return null;
-      return rec.date >= isoDate(new Date()) ? rec : null;
+      try {
+        const saved = JSON.parse(localStorage.getItem('alpha_qr_active') || '{}');
+        const rec = saved[autoKey];
+        if (!rec) return null;
+        return rec.date >= isoDate(new Date()) ? rec : null;
+      } catch (_) { return null; }
     }
 
     function saveLocalBooking(autoKey, date, slot) {
-      const saved = JSON.parse(localStorage.getItem('alpha_qr_active') || '{}');
-      saved[autoKey] = { date, slot };
-      localStorage.setItem('alpha_qr_active', JSON.stringify(saved));
+      try {
+        const saved = JSON.parse(localStorage.getItem('alpha_qr_active') || '{}');
+        saved[autoKey] = { date, slot };
+        localStorage.setItem('alpha_qr_active', JSON.stringify(saved));
+      } catch (_) {}
     }
 
     async function submitBooking(ev) {
@@ -438,7 +489,7 @@
       const note = document.getElementById('f-note').value.trim();
 
       if (phone.length !== 10) return showError(t('err_phone'));
-      if (!autoKey || autoKey.length < 6) return showError('Enter valid Auto Registration Number (e.g. TN 09 AB 1234).');
+      if (!autoKey || autoKey.length < 6) return showError(t('err_auto'));
       if (new Date(dateStr + 'T00:00:00').getDay() === 0) return showError(t('err_sun'));
       if (!selectedSlot) return showError(t('err_slot'));
 
@@ -457,6 +508,7 @@
         date: dateStr,
         slot: selectedSlot,
         dept: selectedDept,
+        hourlyCap: CONFIG.HOURLY_CAP,
         workNote: note || deptName,
         status: 'booked',
         source: 'qr_web',
@@ -468,23 +520,13 @@
 
       try {
         if (CONFIG.GAS_WEBHOOK_URL) {
-          const res = await fetch(CONFIG.GAS_WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'createBooking', payload: bookingPayload })
-          });
-          const data = await res.json();
-          if (!data.ok) {
-            btn.disabled = false;
-            return showError(data.error || t('err_dup'));
+          const data = await callGAS('createBooking', bookingPayload);
+          if (!data || !data.ok) {
+            return showError((data && data.error) || t('err_dup'));
           }
         } else {
-          // Offline / Pre-deployment anti-overbook check by same Auto Number
           const dup = checkLocalDuplicate(autoKey);
-          if (dup) {
-            btn.disabled = false;
-            return showError(`${t('err_dup')} (${dup.date} • ${dup.slot})`);
-          }
+          if (dup) return showError(`${t('err_dup')} (${dup.date} • ${dup.slot})`);
           saveLocalBooking(autoKey, dateStr, selectedSlot);
         }
 
@@ -509,14 +551,11 @@
         const waUrl = `https://wa.me/${CONFIG.OWNER_PHONE}?text=${encodeURIComponent(waMsg)}`;
         document.getElementById('wa-direct-btn').href = waUrl;
         document.getElementById('done-summary').innerHTML =
-          `<strong>${autoDisplay}</strong> (${name})<br>📅 ${niceDate}<br>🕒 ${selectedSlot}<br>🛠️ ${deptName}`;
+          `<strong>${esc(autoDisplay)}</strong> (${esc(name)})<br>📅 ${esc(niceDate)}<br>🕒 ${esc(selectedSlot)}<br>🛠️ ${esc(deptName)}`;
         document.getElementById('form-card').classList.add('hidden');
         document.getElementById('done-card').classList.remove('hidden');
-
-        // Auto-open WhatsApp chat addressed directly to 9500520633
-
       } catch (err) {
-        showError('Network error while checking slots. Please try again.');
+        showError('Network error while booking slot. Please check your internet and try again.');
       } finally {
         btn.disabled = false;
       }
@@ -524,6 +563,10 @@
 
     function resetForm() {
       document.getElementById('booking-form').reset();
+      clearMsg();
+      selectedDept = 'regular';
+      selectedSlot = '';
+      document.querySelectorAll('.dept-btn').forEach(b => b.classList.toggle('active', b.dataset.dept === 'regular'));
       document.getElementById('done-card').classList.add('hidden');
       document.getElementById('form-card').classList.remove('hidden');
       initDates();
