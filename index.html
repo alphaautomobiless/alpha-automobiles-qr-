@@ -114,7 +114,7 @@
         <button id="lang-btn" class="lang-btn" type="button" onclick="toggleLang()">தமிழ்</button>
       </div>
       <div class="hours-bar">
-        <span data-t="hours">🕒 Mon–Sat: 8:30 AM – 8:00 PM</span>
+        <span data-t="hours">🕒 Mon–Sat: 8:30 AM – 8:30 PM</span>
         <span style="color:#fca5a5;font-weight:800;" data-t="sun_closed">🚫 Sunday Closed</span>
       </div>
     </header>
@@ -161,7 +161,7 @@
         </div>
 
         <div class="fg">
-          <label data-t="lbl_slot">Choose Time Slot (Last Cutoff 5:30 PM) *</label>
+          <label data-t="lbl_slot">Choose Time Slot (Last Cutoff 7:30 PM) *</label>
           <div id="slot-grid" class="slot-grid"></div>
         </div>
 
@@ -202,7 +202,7 @@
     const CONFIG = {
       SHOP_NAME: 'ALPHA AUTOMOBILES',
       OWNER_PHONE: '919500520633',
-      HOURLY_CAP: 2,
+      HOURLY_CAP: 4,
       GAS_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbxIYCb8IPnPAstaFxTcDD6i2DO50DjF1r2DtyHZXAQTkj20VRmjaCLhWOb13Bw1ELh4pg/exec'
     };
 
@@ -215,19 +215,23 @@
       '02:00 PM - 03:00 PM',
       '03:00 PM - 04:00 PM',
       '04:00 PM - 05:00 PM',
-      '05:00 PM - 05:30 PM'
+      '05:00 PM - 06:00 PM',
+      '06:00 PM - 07:00 PM',
+      '07:00 PM - 07:30 PM'
     ];
 
     const SLOTS_DROPOFF = [
       '09:00 AM - 11:00 AM (Morning Drop-Off)',
       '11:00 AM - 01:00 PM (Mid-Day Inspection)',
-      '02:00 PM - 04:00 PM (Afternoon Drop-Off)'
+      '02:00 PM - 04:00 PM (Afternoon Drop-Off)',
+      '04:00 PM - 06:00 PM (Late Afternoon Drop-Off)',
+      '06:00 PM - 07:30 PM (Evening Drop-Off)'
     ];
 
     const DICT = {
       en: {
         sub: '3-Wheeler Repair • Paint • Tinker — Mangadu',
-        hours: '🕒 Mon–Sat: 8:30 AM – 8:00 PM',
+        hours: '🕒 Mon–Sat: 8:30 AM – 8:30 PM',
         sun_closed: '🚫 Sunday Closed',
         lbl_name: 'Driver / Owner Name *',
         lbl_phone: 'WhatsApp Mobile Number *',
@@ -237,7 +241,7 @@
         dept_paint: 'Paint Dept',
         dept_tink: 'Tinker Dept',
         lbl_date: 'Appointment Date (Up to 2 Weeks Ahead) *',
-        lbl_slot: 'Choose Time Slot (Last Cutoff 5:30 PM) *',
+        lbl_slot: 'Choose Time Slot (Last Cutoff 7:30 PM) *',
         lbl_note: 'Work Details / Extra Problem (Optional)',
         btn_book: 'Book Slot & Send on WhatsApp',
         done_title: 'Booking Confirmed!',
@@ -252,7 +256,7 @@
       },
       ta: {
         sub: 'ஆட்டோ பழுது • பெயிண்ட் • டிங்கர் — மாங்காடு',
-        hours: '🕒 திங்கள்–சனி: காலை 8:30 – இரவு 8:00',
+        hours: '🕒 திங்கள்–சனி: காலை 8:30 – இரவு 8:30',
         sun_closed: '🚫 ஞாயிறு விடுமுறை',
         lbl_name: 'டிரைவர் / உரிமையாளர் பெயர் *',
         lbl_phone: 'வாட்ஸ்அப் மொபைல் எண் *',
@@ -262,7 +266,7 @@
         dept_paint: 'பெயிண்ட் பிரிவு',
         dept_tink: 'டிங்கர் பிரிவு',
         lbl_date: 'தேதி (அடுத்த 2 வாரம் வரை) *',
-        lbl_slot: 'நேரத்தைத் தேர்ந்தெடுக்கவும் (கடைசி 5:30 PM) *',
+        lbl_slot: 'நேரத்தைத் தேர்ந்தெடுக்கவும் (கடைசி 7:30 PM) *',
         lbl_note: 'வேலை விவரம் / கூடுதல் பிரச்சனை (விருப்பம்)',
         btn_book: 'நேரம் பதிவு செய்து வாட்ஸ்அப் அனுப்பு',
         done_title: 'முன்பதிவு உறுதி செய்யப்பட்டது!',
