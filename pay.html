@@ -2,57 +2,419 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pay ALPHA AUTOMOBILES (UPI / GPay)</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ALPHA AUTOMOBILES — Fast Payment</title>
   <style>
-    body { margin:0; font-family:system-ui,sans-serif; background:#0f172a; color:#0f172a; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:16px; }
-    .card { background:#fff; width:100%; max-width:390px; border-radius:18px; padding:22px; text-align:center; box-shadow:0 16px 40px rgba(0,0,0,.35); }
-    .brand { font-size:20px; font-weight:800; margin:0; }
-    .sub { font-size:13px; color:#475569; margin:4px 0 14px; }
-    .amt { font-size:32px; font-weight:900; color:#059669; margin:8px 0; }
-    #qr { display:inline-block; padding:12px; border:2px solid #e2e8f0; border-radius:12px; margin:10px 0; }
-    .btn { display:block; width:100%; padding:14px; border-radius:12px; font-weight:800; font-size:15px; text-decoration:none; margin-top:10px; box-sizing:border-box; }
-    .pay { background:#059669; color:#fff; }
-    .wa { background:#25D366; color:#fff; }
-    .info { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; font-size:13px; margin-top:12px; color:#334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 14px 12px 28px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+    }
+    .head {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      padding: 18px 16px 16px;
+      text-align: center;
+    }
+    .shop { font-size: 19px; font-weight: 900; color: #fbbf24; letter-spacing: .4px; }
+    .sub { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
+    .amt-box {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, .09);
+      border: 1px solid rgba(251, 191, 36, .35);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .note { font-size: 12px; color: #e2e8f0; font-weight: 600; }
+    .amt { font-size: 30px; font-weight: 900; color: #ffffff; margin-top: 2px; }
+    .body { padding: 14px; }
+
+    .sec {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+    .sec.hero { border-color: #10b981; background: #ecfdf5; }
+    .sec.gw { border-color: #f59e0b; background: #fffbeb; }
+    .sec-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #d1fae5;
+      color: #065f46;
+      white-space: nowrap;
+    }
+    .row-copy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+    }
+    .row-lbl { font-size: 10.5px; color: #64748b; font-weight: 700; }
+    .row-val { font-size: 14.5px; color: #0f172a; font-weight: 900; word-break: break-all; }
+    .copy-btn {
+      border: none;
+      background: #0f172a;
+      color: #fbbf24;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn.ok { background: #059669; color: #ffffff; }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .app-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .app-gpay { background: #1a73e8; }
+    .app-pp { background: #5f259f; }
+    .app-ptm { background: #00baf2; color: #0f172a; }
+
+    .hint {
+      font-size: 11.5px;
+      color: #065f46;
+      line-height: 1.4;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    .btn-big {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 12px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-gw { background: #0f172a; color: #fbbf24; }
+    .btn-wa { background: #10b981; color: #ffffff; margin-top: 4px; }
+
+    .qr-wrap { text-align: center; padding-top: 4px; }
+    .qr-img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+    }
+    .warn-note {
+      margin-top: 7px;
+      font-size: 11px;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 6px 8px;
+      line-height: 1.35;
+      text-align: left;
+    }
+    .foot {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      padding: 4px 12px 14px;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1 class="brand">ALPHA AUTOMOBILES</h1>
-    <div class="sub">Mangadu • Easy UPI / GPay Payment</div>
-    <div id="bill-note" style="font-size:13px;font-weight:700;color:#1e293b;"></div>
-    <div id="amt" class="amt"></div>
-    <div id="qr"></div>
-    <a id="pay-btn" class="btn pay" href="#">💳 Pay Now (GPay / PhonePe / Paytm)</a>
-    <a id="wa-btn" class="btn wa" href="#">📸 Send Payment Screenshot on WhatsApp</a>
-    <div class="info">
-      <div><strong>GPay / PhonePe No:</strong> <span id="gpay-txt">9500520633</span></div>
-      <div id="upi-txt" style="margin-top:4px;"></div>
-      <div style="margin-top:6px;color:#065f46;font-weight:700;">Please share the payment screenshot on WhatsApp after paying.</div>
+    <div class="head">
+      <div class="shop" id="el-shop">ALPHA AUTOMOBILES</div>
+      <div class="sub">Mangadu • Fast 0%-Fee Payment</div>
+      <div class="amt-box">
+        <div class="note" id="el-note">Service Bill Payment</div>
+        <div class="amt" id="el-amt">₹0</div>
+      </div>
+    </div>
+
+    <div class="body">
+      <!-- OPTION 0: Regulated Cashfree / Razorpay Signed Link (auto-appears when configured) -->
+      <div class="sec gw hidden" id="sec-gw">
+        <div class="sec-title">
+          <span>⚡ Instant 1-Tap Checkout</span>
+          <span class="pill" style="background:#fef3c7;color:#92400e;">UPI • Card • NetBanking</span>
+        </div>
+        <a id="btn-gw" class="btn-big btn-gw" href="#" target="_blank" rel="noopener">
+          ⚡ Pay Instantly Now
+        </a>
+      </div>
+
+      <!-- OPTION 1: 0%-Fee Direct Pay (Works 100% up to ₹1,00,000 on same phone!) -->
+      <div class="sec hero">
+        <div class="sec-title">
+          <span>✅ Pay via GPay / PhonePe / Paytm</span>
+          <span class="pill">0% Fee • Up to ₹1L</span>
+        </div>
+
+        <div class="row-copy">
+          <div>
+            <div class="row-lbl">GPay / PhonePe Mobile Number</div>
+            <div class="row-val" id="el-phone">9500520633</div>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyText(CFG.phone, this)">📋 Copy No</button>
+        </div>
+
+        <div class="row-copy" id="row-upi">
+          <div>
+            <div class="row-lbl">UPI ID (Alternative)</div>
+            <div class="row-val" id="el-upi">manimee2411@okicici</div>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyText(CFG.upiId, this)">📋 Copy UPI</button>
+        </div>
+
+        <div class="row-copy hidden" id="row-amt-copy">
+          <div>
+            <div class="row-lbl">Exact Payable Amount</div>
+            <div class="row-val" id="el-amt-copy">₹0</div>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyText(String(CFG.amount), this)">📋 Copy Amt</button>
+        </div>
+
+        <div class="apps-grid">
+          <a class="app-btn app-gpay" href="intent://#Intent;package=com.google.android.apps.nbu.paisa.user;end">Open GPay</a>
+          <a class="app-btn app-pp" href="intent://#Intent;package=com.phonepe.app;end">Open PhonePe</a>
+          <a class="app-btn app-ptm" href="intent://#Intent;package=net.one97.paytm;end">Open Paytm</a>
+        </div>
+
+        <div class="hint">
+          1. Tap <strong>Copy No</strong> above → 2. Tap <strong>Open GPay / PhonePe</strong> → 3. Paste number &amp; pay. Works smoothly for ₹1 to ₹1,00,000 even on slow internet.
+        </div>
+      </div>
+
+      <!-- OPTION 2: Direct Bank Transfer (NEFT / IMPS / RTGS — auto-appears when Bank Details are filled) -->
+      <div class="sec hidden" id="sec-bank">
+        <div class="sec-title">
+          <span>🏦 Direct Bank Transfer</span>
+          <span class="pill" style="background:#dbeafe;color:#1d4ed8;">IMPS / NEFT / RTGS</span>
+        </div>
+        <div class="row-copy">
+          <div>
+            <div class="row-lbl">Account Holder &amp; Bank</div>
+            <div class="row-val" id="el-bank-name">—</div>
+          </div>
+        </div>
+        <div class="row-copy">
+          <div>
+            <div class="row-lbl">Account Number</div>
+            <div class="row-val" id="el-acc-no">—</div>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyText(CFG.bank.accountNo, this)">📋 Copy A/C</button>
+        </div>
+        <div class="row-copy">
+          <div>
+            <div class="row-lbl">IFSC Code</div>
+            <div class="row-val" id="el-ifsc">—</div>
+          </div>
+          <button type="button" class="copy-btn" onclick="copyText(CFG.bank.ifsc, this)">📋 Copy IFSC</button>
+        </div>
+      </div>
+
+      <!-- OPTION 3: Counter / Second-Phone QR Scan -->
+      <div class="sec">
+        <div class="sec-title">
+          <span>📷 Scan QR (From Another Phone)</span>
+          <span class="pill" style="background:#f1f5f9;color:#334155;">Counter Scan</span>
+        </div>
+        <div class="qr-wrap">
+          <img id="el-qr" class="qr-img" alt="Payment QR" />
+          <div class="warn-note">
+            <strong>Tip:</strong> Scan this QR using a <strong>second phone's camera</strong>. For payments above ₹2,000 on this same phone, use <strong>Copy No → Open GPay/PhonePe</strong> above (UPI apps cap gallery-QR uploads at ₹2,000).
+          </div>
+        </div>
+      </div>
+
+      <a id="btn-wa" class="btn-big btn-wa" href="#" target="_blank" rel="noopener">
+        📸 Send Payment Screenshot on WhatsApp
+      </a>
+    </div>
+
+    <div class="foot">
+      Need help? Call <strong id="el-foot-phone">+91 9500520633</strong>
     </div>
   </div>
+
   <script>
-    const q = new URLSearchParams(location.search);
-    const pa = q.get('pa') || '';
-    const am = q.get('am') || '';
-    const tn = q.get('tn') || 'ALPHA AUTOMOBILES Service Bill';
-    const gpay = (q.get('gpay') || '9500520633').replace(/\D/g, '').slice(-10);
+    // =========================================================================
+    // SHOP DEFAULTS — Fill in bank details or gatewayLink (Cashfree/Razorpay)
+    // anytime to enable them automatically on every customer payment link!
+    // =========================================================================
+    const SHOP_DEFAULTS = {
+      shopName: 'ALPHA AUTOMOBILES',
+      phone: '9500520633',
+      upiId: 'manimee2411@okicici',
+      merchantQrUrl: '',   // Optional: direct URL to official GPay/PhonePe Business QR image
+      gatewayLink: '',     // Optional: Cashfree / Razorpay Payment Link URL
+      bank: {
+        holder: '',        // e.g. 'ALPHA AUTOMOBILES'
+        bankName: '',      // e.g. 'HDFC Bank'
+        accountNo: '',     // e.g. '50200012345678'
+        ifsc: '',          // e.g. 'HDFC0001234'
+        branch: ''         // Optional
+      }
+    };
 
-    document.getElementById('bill-note').textContent = tn;
-    document.getElementById('amt').textContent = am ? ('₹' + am) : 'Enter Bill Amount';
-    document.getElementById('gpay-txt').textContent = '+91 ' + gpay;
-    if (pa) document.getElementById('upi-txt').innerHTML = '<strong>UPI ID:</strong> ' + pa;
+    const q = new URLSearchParams(window.location.search);
+    const pick = (...keys) => {
+      for (const k of keys) {
+        const v = (q.get(k) || '').trim();
+        if (v) return v;
+      }
+      return '';
+    };
 
-    let upiLink = `upi://pay?pa=${encodeURIComponent(pa)}&pn=ALPHA%20AUTOMOBILES&cu=INR&tn=${encodeURIComponent(tn)}`;
-    if (am) upiLink += `&am=${encodeURIComponent(am)}`;
+    const rawAmt = Number(pick('am', 'amount', 'amt')) || 0;
+    const CFG = {
+      shopName: pick('pn', 'shop', 'name') || SHOP_DEFAULTS.shopName,
+      phone: (pick('phone', 'wa', 'mobile') || SHOP_DEFAULTS.phone).replace(/\D/g, '').slice(-10),
+      upiId: pick('pa', 'upi') || SHOP_DEFAULTS.upiId,
+      note: pick('tn', 'note', 'veh', 'auto') || 'ALPHA AUTOMOBILES Service Bill',
+      amount: rawAmt,
+      gatewayLink: pick('gw', 'payLink') || SHOP_DEFAULTS.gatewayLink,
+      bank: {
+        holder: pick('holder', 'accName') || SHOP_DEFAULTS.bank.holder,
+        bankName: pick('bank', 'bankName') || SHOP_DEFAULTS.bank.bankName,
+        accountNo: pick('acc', 'accNo') || SHOP_DEFAULTS.bank.accountNo,
+        ifsc: pick('ifsc') || SHOP_DEFAULTS.bank.ifsc,
+        branch: pick('branch') || SHOP_DEFAULTS.bank.branch
+      }
+    };
 
-    document.getElementById('pay-btn').href = upiLink;
-    new QRCode(document.getElementById('qr'), { text: upiLink, width: 190, height: 190 });
+    const fmtINR = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
 
-    const waText = `Vanakkam ALPHA AUTOMOBILES! I have completed the payment${am ? ' of ₹' + am : ''} for ${tn}. Sharing the screenshot here.`;
-    document.getElementById('wa-btn').href = `https://wa.me/91${gpay}?text=${encodeURIComponent(waText)}`;
+    document.title = CFG.shopName + ' — Fast Payment';
+    document.getElementById('el-shop').textContent = CFG.shopName;
+    document.getElementById('el-note').textContent = CFG.note;
+    document.getElementById('el-amt').textContent = CFG.amount > 0 ? fmtINR(CFG.amount) : 'Enter Amount in App';
+    document.getElementById('el-phone').textContent = CFG.phone;
+    document.getElementById('el-foot-phone').textContent = '+91 ' + CFG.phone;
+
+    if (CFG.upiId) {
+      document.getElementById('el-upi').textContent = CFG.upiId;
+    } else {
+      document.getElementById('row-upi').classList.add('hidden');
+    }
+
+    if (CFG.amount > 0) {
+      document.getElementById('row-amt-copy').classList.remove('hidden');
+      document.getElementById('el-amt-copy').textContent = fmtINR(CFG.amount);
+    }
+
+    // Show Regulated Gateway Button if Cashfree / Razorpay link is configured
+    if (CFG.gatewayLink) {
+      const gwSec = document.getElementById('sec-gw');
+      const gwBtn = document.getElementById('btn-gw');
+      gwSec.classList.remove('hidden');
+      gwBtn.href = CFG.gatewayLink;
+      gwBtn.textContent = CFG.amount > 0 ? `⚡ Pay ${fmtINR(CFG.amount)} Instantly (1-Tap)` : '⚡ Pay Instantly Now';
+    }
+
+    // Show Bank Transfer Section if Account Number + IFSC are present
+    if (CFG.bank.accountNo && CFG.bank.ifsc) {
+      document.getElementById('sec-bank').classList.remove('hidden');
+      const label = [CFG.bank.holder || CFG.shopName, CFG.bank.bankName, CFG.bank.branch].filter(Boolean).join(' • ');
+      document.getElementById('el-bank-name').textContent = label;
+      document.getElementById('el-acc-no').textContent = CFG.bank.accountNo;
+      document.getElementById('el-ifsc').textContent = CFG.bank.ifsc.toUpperCase();
+    }
+
+    // Counter / 2nd-Phone QR Image
+    const qrImg = document.getElementById('el-qr');
+    if (SHOP_DEFAULTS.merchantQrUrl) {
+      qrImg.src = SHOP_DEFAULTS.merchantQrUrl;
+    } else {
+      const upiStr = `upi://pay?pa=${encodeURIComponent(CFG.upiId)}&pn=${encodeURIComponent(CFG.shopName)}` +
+        (CFG.amount > 0 ? `&am=${encodeURIComponent(CFG.amount)}` : '') +
+        `&cu=INR&tn=${encodeURIComponent(CFG.note)}`;
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(upiStr)}`;
+    }
+
+    // WhatsApp Screenshot Confirmation Link
+    const waMsg = [
+      `✅ *Payment Sent to ${CFG.shopName}*`,
+      `📄 *Ref:* ${CFG.note}`,
+      CFG.amount > 0 ? `💰 *Amount:* ${fmtINR(CFG.amount)}` : '',
+      `📸 Sharing payment screenshot below:`
+    ].filter(Boolean).join('\n');
+    document.getElementById('btn-wa').href = `https://wa.me/91${CFG.phone}?text=${encodeURIComponent(waMsg)}`;
+
+    window.copyText = function (text, btn) {
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove('ok'); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    };
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      cb();
+    }
   </script>
 </body>
 </html>
